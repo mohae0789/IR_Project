@@ -208,104 +208,43 @@ def rank_documents(
 # BOOLEAN AND
 # ==========================================================
 
-def boolean_and(
-    query1_terms,
-    query2_terms,
-    positional_index_rdd
-):
 
-    positional_index = dict(
-        positional_index_rdd.collect()
+def boolean_and(query1_terms, query2_terms, positional_index_rdd):
+
+    # Find documents matching the first phrase
+    documents1 = set(
+        phrase_query(query1_terms, positional_index_rdd)
     )
 
-    # Documents containing ALL terms in the first query
-    documents1 = None
+    # Find documents matching the second phrase
+    documents2 = set(
+        phrase_query(query2_terms, positional_index_rdd)
+    )
 
-    for term in query1_terms:
-
-        term_documents = set(
-            positional_index.get(term, {}).keys()
-        )
-
-        if documents1 is None:
-            documents1 = term_documents
-        else:
-            documents1 = documents1 & term_documents
-
-    # Documents containing ALL terms in the second query
-    documents2 = None
-
-    for term in query2_terms:
-
-        term_documents = set(
-            positional_index.get(term, {}).keys()
-        )
-
-        if documents2 is None:
-            documents2 = term_documents
-        else:
-            documents2 = documents2 & term_documents
-
-    if documents1 is None or documents2 is None:
-        return []
-
+    # Return documents matching both phrases
     return sorted(documents1 & documents2)
+
+
 
 
 # ==========================================================
 # BOOLEAN AND NOT
 # ==========================================================
 
-def boolean_and_not(
-    positive_terms,
-    negative_terms,
-    positional_index_rdd
-):
+def boolean_and_not(positive_terms, negative_terms, positional_index_rdd):
 
-    positional_index = dict(
-        positional_index_rdd.collect()
+    # Find documents matching the positive phrase
+    positive_documents = set(
+        phrase_query(positive_terms, positional_index_rdd)
     )
 
-    # Documents containing ALL positive terms
-    positive_documents = None
+    # Find documents matching the negative phrase
+    negative_documents = set(
+        phrase_query(negative_terms, positional_index_rdd)
+    )
 
-    for term in positive_terms:
-
-        term_documents = set(
-            positional_index.get(term, {}).keys()
-        )
-
-        if positive_documents is None:
-            positive_documents = term_documents
-        else:
-            positive_documents = (
-                positive_documents & term_documents
-            )
-
-    # Documents containing ALL negative terms
-    negative_documents = None
-
-    for term in negative_terms:
-
-        term_documents = set(
-            positional_index.get(term, {}).keys()
-        )
-
-        if negative_documents is None:
-            negative_documents = term_documents
-        else:
-            negative_documents = (
-                negative_documents & term_documents
-            )
-
-    if positive_documents is None:
-        return []
-
-    if negative_documents is None:
-        negative_documents = set()
-
+    # Exclude documents matching the negative phrase
     return sorted(
         positive_documents - negative_documents
     )
-
 
