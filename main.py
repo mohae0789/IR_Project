@@ -31,9 +31,8 @@ from ir_system.term_statistics import (
 )
 
 
-# ==============================
-# 1. Initialize Spark Session
-# ==============================
+
+
 
 spark = (
     SparkSession.builder
@@ -65,15 +64,11 @@ sc.setLogLevel("ERROR")
 
 try:
 
-    # ==============================
-    # 2. Project Introduction
-    # ==============================
+  
 
     print("\n===== INFORMATION RETRIEVAL SYSTEM =====")
 
-    # ==============================
-    # 3. Dataset Import
-    # ==============================
+ 
 
     dataset_path = input("\nEnter Dataset Folder Path: ").strip()
 
@@ -97,9 +92,7 @@ try:
 
         else:
 
-            # ==============================
-            # 4. Display Dataset Information
-            # ==============================
+         
 
             print("\nDataset Imported Successfully!")
 
@@ -203,9 +196,7 @@ try:
                 print(
                     f"{doc_id} | {term} | Normalized TF-IDF: {score:.4f}"
                 )
-            # ==================================================
-            # PHRASE QUERY
-            # ==================================================
+          
 
             print("\n===== PHRASE QUERY =====")
 
@@ -227,9 +218,7 @@ try:
             else:
                 print("  No matching documents.")
 
-            # ==================================================
-            # PHRASE QUERY SIMILARITY AND RANKING
-            # ==================================================
+       
 
             if phrase_documents:
 
@@ -248,9 +237,7 @@ try:
                         f"{doc_id} | Similarity: {similarity:.4f}"
                     )
 
-            # ==================================================
-            # BOOLEAN AND
-            # ==================================================
+           
 
             print("\n===== BOOLEAN AND =====")
 
@@ -297,9 +284,7 @@ try:
             else:
                 print("Invalid AND query format.")
 
-            # ==================================================
-            # BOOLEAN AND NOT
-            # ==================================================
+           
 
             print("\n===== BOOLEAN AND NOT =====")
 
@@ -352,9 +337,6 @@ try:
 
 finally:
 
-    # ==============================
-    # 5. Close Spark Session
-    # ==============================
 
     spark.stop()
 

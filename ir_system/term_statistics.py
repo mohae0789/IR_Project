@@ -2,7 +2,7 @@ import math
 
 def calculate_tf(documents_rdd):
 
-    # Extract words from each document
+   
     terms_rdd = documents_rdd.flatMap(
         lambda document: [
             (
@@ -17,7 +17,7 @@ def calculate_tf(documents_rdd):
         ]
     )
 
-    # Count term occurrences in each document
+    
     tf_rdd = terms_rdd.reduceByKey(
         lambda count1, count2: count1 + count2
     )
@@ -42,7 +42,7 @@ def calculate_df(documents_rdd):
         ]
     )
 
-    # Count documents containing each term
+  
     df_rdd = document_terms_rdd.reduceByKey(
         lambda count1, count2: count1 + count2
     )
@@ -70,7 +70,7 @@ def calculate_idf(df_rdd, total_documents):
 
 def calculate_tfidf(tf_rdd, idf_rdd):
 
-    # Change TF key from (document, term) to term
+  
     tf_by_term_rdd = tf_rdd.map(
         lambda item: (
             item[0][1],
@@ -78,10 +78,10 @@ def calculate_tfidf(tf_rdd, idf_rdd):
         )
     )
 
-    # Join TF with IDF using the term
+   
     joined_rdd = tf_by_term_rdd.join(idf_rdd)
 
-    # Calculate TF-IDF for each document and term
+   
     tfidf_rdd = joined_rdd.map(
         lambda item: (
             (item[1][0][0], item[0]),
@@ -92,7 +92,7 @@ def calculate_tfidf(tf_rdd, idf_rdd):
     return tfidf_rdd.sortByKey()
 def calculate_document_lengths(tfidf_rdd):
 
-    # Calculate the square of each TF-IDF value
+
     squared_rdd = tfidf_rdd.map(
         lambda item: (
             item[0][0],
@@ -100,7 +100,7 @@ def calculate_document_lengths(tfidf_rdd):
         )
     )
 
-    # Sum the squared TF-IDF values for each document
+  
     sum_squared_rdd = squared_rdd.reduceByKey(
         lambda value1, value2: value1 + value2
     )
@@ -114,8 +114,8 @@ def calculate_document_lengths(tfidf_rdd):
 
 def normalize_tfidf(tfidf_rdd, document_lengths_rdd):
 
-    # Change document lengths into (document, length)
-    # and join them with TF-IDF values
+   
+  
     normalized_rdd = tfidf_rdd.map(
         lambda item: (
             item[0][0],
@@ -123,7 +123,7 @@ def normalize_tfidf(tfidf_rdd, document_lengths_rdd):
         )
     ).join(document_lengths_rdd)
 
-    # Divide each TF-IDF value by its document length
+   
     normalized_tfidf_rdd = normalized_rdd.map(
         lambda item: (
             (item[0], item[1][0][0]),

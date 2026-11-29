@@ -21,9 +21,6 @@ def search_query(query_terms, positional_index_rdd):
     return results
 
 
-# ==========================================================
-# PHRASE QUERY
-# ==========================================================
 
 def phrase_query(query_terms, positional_index_rdd):
 
@@ -81,9 +78,7 @@ def phrase_query(query_terms, positional_index_rdd):
     return matching_documents
 
 
-# ==========================================================
-# QUERY VECTOR
-# ==========================================================
+
 
 def calculate_query_vector(
     query_terms,
@@ -116,9 +111,6 @@ def calculate_query_vector(
     return query_vector
 
 
-# ==========================================================
-# SIMILARITY
-# ==========================================================
 
 def calculate_similarity(
     query_vector,
@@ -165,9 +157,7 @@ def calculate_similarity(
     return similarity
 
 
-# ==========================================================
-# RANK DOCUMENTS
-# ==========================================================
+
 
 def rank_documents(
     query_terms,
@@ -204,19 +194,15 @@ def rank_documents(
     return ranked_documents
 
 
-# ==========================================================
-# BOOLEAN AND
-# ==========================================================
-
 
 def boolean_and(query1_terms, query2_terms, positional_index_rdd):
 
-    # Find documents matching the first phrase
+  
     documents1 = set(
         phrase_query(query1_terms, positional_index_rdd)
     )
 
-    # Find documents matching the second phrase
+   
     documents2 = set(
         phrase_query(query2_terms, positional_index_rdd)
     )
@@ -227,23 +213,21 @@ def boolean_and(query1_terms, query2_terms, positional_index_rdd):
 
 
 
-# ==========================================================
-# BOOLEAN AND NOT
-# ==========================================================
+
 
 def boolean_and_not(positive_terms, negative_terms, positional_index_rdd):
 
-    # Find documents matching the positive phrase
+  
     positive_documents = set(
         phrase_query(positive_terms, positional_index_rdd)
     )
 
-    # Find documents matching the negative phrase
+   
     negative_documents = set(
         phrase_query(negative_terms, positional_index_rdd)
     )
 
-    # Exclude documents matching the negative phrase
+   
     return sorted(
         positive_documents - negative_documents
     )
